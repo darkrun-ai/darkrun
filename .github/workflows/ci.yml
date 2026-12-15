@@ -70,7 +70,7 @@ jobs:
 
       # Recording is unattested: no id-token while repository-wide trust admits PR subjects.
       # The repository has issues disabled; see https://github.com/jwaldrip/stoop/issues/426.
-      - uses: jwaldrip/stoop@3ee92eb59799621effc4717461ef85944ed4af78 # v0.17.0
+      - uses: jwaldrip/stoop@fa95fd8daf56ee4ce8a46ba8b9eb71eb43e8dfa3 # v0.17.1
         with:
           scope: rust
 
@@ -125,7 +125,7 @@ jobs:
       # Windows has no released stoop binary; retain its native check.
       # Recording on macOS is unattested: repo-wide trust admits PR subjects.
       # https://github.com/jwaldrip/stoop/issues/426
-      - uses: jwaldrip/stoop@3ee92eb59799621effc4717461ef85944ed4af78 # v0.17.0
+      - uses: jwaldrip/stoop@fa95fd8daf56ee4ce8a46ba8b9eb71eb43e8dfa3 # v0.17.1
         if: runner.os != 'Windows'
         with:
           scope: cross-macos
@@ -171,7 +171,7 @@ jobs:
 
       # Recording is unattested: repo-wide trust admits PR subjects.
       # https://github.com/jwaldrip/stoop/issues/426
-      - uses: jwaldrip/stoop@3ee92eb59799621effc4717461ef85944ed4af78 # v0.17.0
+      - uses: jwaldrip/stoop@fa95fd8daf56ee4ce8a46ba8b9eb71eb43e8dfa3 # v0.17.1
         with:
           scope: wasm-app
 
