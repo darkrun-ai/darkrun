@@ -63,7 +63,16 @@ jobs:
 
       # Warnings don't fail clippy (no `-D`), so this produces SARIF for the
       # Security tab without blocking — `ci` stays the hard gate.
+      # The upload consumes the generated SARIF, so run every time.
+      # Recording is unattested: repo-wide trust admits PR subjects.
+      # https://github.com/jwaldrip/stoop/issues/426
+      - uses: jwaldrip/stoop@3ee92eb59799621effc4717461ef85944ed4af78 # v0.17.0
+        with:
+          scope: clippy-sarif
       - name: Run clippy → SARIF
+        env:
+          STOOP_FULL: "1" # The upload requires this run's SARIF.
+        shell: stoop sh {0}
         run: |
           cargo clippy --workspace --all-targets --message-format=json \
             | clippy-sarif | tee rust-clippy.sarif | sarif-fmt

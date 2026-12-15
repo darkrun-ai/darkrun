@@ -77,7 +77,16 @@ jobs:
       # What's left — core / mcp / http / api / git / content / prompts / vcs /
       # harness / verify — is the engine, where coverage actually matters.
       # `--lib` skips integration tests (the other subprocess source).
+      # Codecov consumes the generated XML, so execute on every run.
+      # Recording is unattested: repo-wide trust admits PR subjects.
+      # https://github.com/jwaldrip/stoop/issues/426
+      - uses: jwaldrip/stoop@3ee92eb59799621effc4717461ef85944ed4af78 # v0.17.0
+        with:
+          scope: coverage
       - name: Run coverage
+        env:
+          STOOP_FULL: "1" # Codecov needs this run's XML.
+        shell: stoop sh {0}
         run: |
           cargo tarpaulin --workspace \
             --exclude darkrun-cli \

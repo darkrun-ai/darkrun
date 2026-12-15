@@ -48,7 +48,14 @@ jobs:
       - name: Install dx (Dioxus CLI)
         run: cargo install dioxus-cli@0.7.9 --locked
 
+      # The deploy consumes the generated output; always build it.
+      - uses: jwaldrip/stoop@3ee92eb59799621effc4717461ef85944ed4af78 # v0.17.0
+        with:
+          scope: deploy-app-build
       - name: Build the web app
+        env:
+          STOOP_FULL: "1" # The following deploy needs this run's files.
+        shell: stoop sh {0}
         run: dx build --package darkrun-app --platform web --release
 
       # Assemble the deploy dir firebase.json points at (web/app/dist): the dx
