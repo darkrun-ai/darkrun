@@ -7,6 +7,12 @@ on:
   pull_request:
   push:
     branches: [main]
+  schedule:
+    - cron: "17 4 * * *"
+
+# Scheduled runs re-execute checks because traces cannot observe the clock.
+env:
+  STOOP_FULL: ${{ github.event_name == 'schedule' && '1' || '0' }}
 
 concurrency:
   group: ci-${{ github.ref }}
