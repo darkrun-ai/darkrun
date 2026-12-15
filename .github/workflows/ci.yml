@@ -62,16 +62,25 @@ jobs:
       # (no rustfmt.toml, never run through rustfmt), so default-rustfmt would
       # rewrite ~all of it. The hard gates are correctness — test + build.
 
+      # Recording is unattested: no id-token while repository-wide trust admits PR subjects.
+      # The repository has issues disabled; see https://github.com/jwaldrip/stoop/issues/426.
+      - uses: jwaldrip/stoop@3ee92eb59799621effc4717461ef85944ed4af78 # v0.17.0
+        with:
+          scope: rust
+
       # Build + test are the blocking gates.
       - name: Build (release)
+        shell: stoop sh {0}
         run: cargo build --workspace --release
 
       - name: Test
+        shell: stoop sh {0}
         run: cargo test --workspace
 
       # Clippy is a BLOCKING gate: the workspace is linted under `-D warnings`,
       # so any lint (or unused import / dead_code / unused_mut) fails the PR.
       - name: Clippy (blocking, -D warnings)
+        shell: stoop sh {0}
         run: cargo clippy --workspace --all-targets -- -D warnings
 
   # Cross-target compile gate. The `rust` job above only builds Linux, so a
@@ -107,7 +116,21 @@ jobs:
           git config --global user.name "darkrun ci"
           git config --global init.defaultBranch main
 
+      # Windows has no released stoop binary; retain its native check.
+      # Recording on macOS is unattested: repo-wide trust admits PR subjects.
+      # https://github.com/jwaldrip/stoop/issues/426
+      - uses: jwaldrip/stoop@3ee92eb59799621effc4717461ef85944ed4af78 # v0.17.0
+        if: runner.os != 'Windows'
+        with:
+          scope: cross-macos
+
       - name: Check (lib + bins, the shippable surface)
+        if: runner.os != 'Windows'
+        shell: stoop sh {0}
+        run: cargo check --workspace --lib --bins
+
+      - name: Check (lib + bins, the shippable surface) on Windows
+        if: runner.os == 'Windows'
         run: cargo check --workspace --lib --bins
 
   # The web app (app.darkrun.ai) is a wasm crate. The `rust` job's
@@ -140,10 +163,18 @@ jobs:
         with:
           key: wasm-app
 
+      # Recording is unattested: repo-wide trust admits PR subjects.
+      # https://github.com/jwaldrip/stoop/issues/426
+      - uses: jwaldrip/stoop@3ee92eb59799621effc4717461ef85944ed4af78 # v0.17.0
+        with:
+          scope: wasm-app
+
       # The portable helpers run as native `#[test]`s (no browser needed).
       - name: Test (darkrun-app, native)
+        shell: stoop sh {0}
         run: cargo test -p darkrun-app
 
       # Lint the crate for the deploy target — the wasm build's blocking gate.
       - name: Clippy (wasm32, -D warnings)
+        shell: stoop sh {0}
         run: cargo clippy -p darkrun-app --target wasm32-unknown-unknown -- -D warnings

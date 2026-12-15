@@ -105,7 +105,14 @@ jobs:
       #   RUSTSEC-2026-0186  memmap2 unchecked ptr offset (transitive, no fixed release)
       #   RUSTSEC-2026-0190  anyhow downcast_mut unsoundness (transitive, no fixed release)
       # Do NOT broaden this to silence darkrun's own crates.
+      # Audit fetches the advisory database; stoop must observe that network access.
+      # Recording is unattested: repo-wide trust admits PR subjects.
+      # https://github.com/jwaldrip/stoop/issues/426
+      - uses: jwaldrip/stoop@3ee92eb59799621effc4717461ef85944ed4af78 # v0.17.0
+        with:
+          scope: rust-audit
       - name: Audit dependencies (gating)
+        shell: stoop sh {0}
         run: |
           cargo audit --deny warnings \
             --ignore RUSTSEC-2023-0071 \
