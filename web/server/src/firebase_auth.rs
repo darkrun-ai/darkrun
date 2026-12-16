@@ -177,7 +177,11 @@ impl RelayAuth for FirebaseTokenAuth {
 /// a JSON string or number; both are normalized to the string form. `None` when
 /// no GitHub identity is linked.
 fn github_user_id(claims: &Claims) -> Option<String> {
-    let first = claims.firebase.identities.get(GITHUB_IDENTITY_KEY)?.first()?;
+    let first = claims
+        .firebase
+        .identities
+        .get(GITHUB_IDENTITY_KEY)?
+        .first()?;
     match first {
         serde_json::Value::String(s) if !s.is_empty() => Some(s.clone()),
         serde_json::Value::Number(n) => Some(n.to_string()),
@@ -210,7 +214,7 @@ mod tests {
     fn token(claims: &TestClaims) -> String {
         let mut header = Header::new(Algorithm::HS256);
         header.kid = Some(KID.to_string());
-        encode(&header, claims, &EncodingKey::from_secret(SECRET)).unwrap()
+        encode(&header, claims, &EncodingKey::from_secret(SECRET).unwrap()).unwrap()
     }
 
     fn verifier() -> FirebaseTokenAuth {
@@ -218,7 +222,7 @@ mod tests {
             PROJECT,
             Algorithm::HS256,
             KID,
-            DecodingKey::from_secret(SECRET),
+            DecodingKey::from_secret(SECRET).unwrap(),
         )
     }
 
@@ -322,7 +326,7 @@ mod tests {
                 exp: future_exp(),
                 firebase: None,
             },
-            &EncodingKey::from_secret(SECRET),
+            &EncodingKey::from_secret(SECRET).unwrap(),
         )
         .unwrap();
         assert_eq!(verifier().account_for(&t), None);
