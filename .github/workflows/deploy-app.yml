@@ -49,7 +49,7 @@ jobs:
         run: cargo install dioxus-cli@0.7.9 --locked
 
       # The deploy consumes the generated output; always build it.
-      - uses: jwaldrip/stoop@a1d92c30808106ded53e4ab19465766fa5f3d659 # v0.18.0
+      - uses: jwaldrip/stoop@v0
         with:
           scope: deploy-app-build
       - name: Build the web app
