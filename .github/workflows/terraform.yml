@@ -29,7 +29,14 @@ jobs:
         with:
           terraform_wrapper: false
 
+      # Recording is unattested: repo-wide trust admits PR subjects.
+      # https://github.com/jwaldrip/stoop/issues/426
+      - uses: jwaldrip/stoop@fa95fd8daf56ee4ce8a46ba8b9eb71eb43e8dfa3 # v0.17.1
+        with:
+          scope: terraform
+
       - name: Format check
+        shell: stoop sh {0}
         run: terraform fmt -check -recursive infra
 
       - uses: terraform-linters/setup-tflint@6e1e0642c0289bd619021bf6b34e3c08ed1e005a # v6.3.0
@@ -42,6 +49,7 @@ jobs:
       # for triage without blocking. `--init` loads the bundled ruleset.
       - name: Lint (recursive, advisory)
         continue-on-error: true
+        shell: stoop sh {0}
         run: |
           tflint --chdir infra --init || true
           tflint --chdir infra --recursive || true

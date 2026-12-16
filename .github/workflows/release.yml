@@ -118,14 +118,21 @@ jobs:
           sudo apt-get install -y libwebkit2gtk-4.1-dev libgtk-3-dev \
             libayatana-appindicator3-dev librsvg2-dev libxdo-dev
 
+      # Release packaging needs fresh binaries; Windows has no stoop release binary.
+      - uses: jwaldrip/stoop@fa95fd8daf56ee4ce8a46ba8b9eb71eb43e8dfa3 # v0.17.1
+        if: runner.os != 'Windows'
+        with:
+          scope: release-${{ matrix.npm }}
+
       - name: Build
-        shell: bash
+        shell: ${{ runner.os == 'Windows' && 'bash' || 'stoop sh {0}' }}
         # DARKRUN_SENTRY_DSN / DARKRUN_RELEASE are read via option_env! at compile
         # time and baked into the binaries (darkrun-telemetry). The DSN is a public
         # ingest key, not a secret — set as a repo secret only to keep it out of logs.
         env:
           DARKRUN_SENTRY_DSN: ${{ secrets.DARKRUN_CLI_SENTRY_DSN }}
           DARKRUN_RELEASE: ${{ needs.version.outputs.version }}
+          STOOP_FULL: "1" # Packaging consumes these binaries.
         run: |
           cargo build --release -p darkrun-cli --target ${{ matrix.target }}
           if [ -n "${{ matrix.desktop_bin }}" ]; then

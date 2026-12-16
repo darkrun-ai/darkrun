@@ -79,7 +79,16 @@ jobs:
       # `--lib` skips integration tests (the other subprocess source).
       # LLVM profiles from rustc 1.100 fail tarpaulin 0.37's profile parser.
       # The Linux ptrace engine keeps the same library coverage scope.
+      # Codecov consumes the generated XML, so execute on every run.
+      # Recording is unattested: repo-wide trust admits PR subjects.
+      # https://github.com/jwaldrip/stoop/issues/426
+      - uses: jwaldrip/stoop@fa95fd8daf56ee4ce8a46ba8b9eb71eb43e8dfa3 # v0.17.1
+        with:
+          scope: coverage
       - name: Run coverage
+        env:
+          STOOP_FULL: "1" # Codecov needs this run's XML.
+        shell: stoop sh {0}
         run: |
           cargo tarpaulin --workspace \
             --exclude darkrun-cli \

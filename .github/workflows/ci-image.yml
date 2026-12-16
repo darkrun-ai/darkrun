@@ -27,5 +27,13 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
+      # Recording is unattested: repo-wide trust admits PR subjects.
+      # https://github.com/jwaldrip/stoop/issues/426
+      - uses: jwaldrip/stoop@fa95fd8daf56ee4ce8a46ba8b9eb71eb43e8dfa3 # v0.17.1
+        with:
+          scope: docker-build
       - name: Build image (no push)
+        env:
+          STOOP_FULL: "1" # Docker daemon inputs and image state are external.
+        shell: stoop sh {0}
         run: docker build -t darkrun-web:ci .
