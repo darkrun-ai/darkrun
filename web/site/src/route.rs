@@ -4,6 +4,9 @@
 //! router and the static-site generator (which walks [`Route::ALL`] to know what
 //! to pre-render and list in the sitemap).
 
+// Dioxus 0.7's Routable derive generates an unreachable call on rustc 1.100.
+#![allow(unreachable_code)]
+
 use darkrun_ui::prelude::*;
 
 use crate::layout::Shell;
@@ -14,8 +17,6 @@ use crate::pages;
 /// The `Shell` layout wraps every page with the header, nav, and footer. Nested
 /// routes (`/docs/:slug`, `/factories/:slug`, …) render a detail page; the bare
 /// section route renders its index.
-// Dioxus 0.7's Routable derive generates an unreachable call on rustc 1.100.
-#[allow(unreachable_code)]
 #[derive(Routable, Clone, PartialEq)]
 #[rustfmt::skip]
 pub enum Route {
