@@ -1,5 +1,7 @@
 # darkrun
 
+[![Net CI time saved in this repository over the last 30 days](https://metrics.stoop.build/b/jw66bpbwfcprnudj64oqeyyrro.svg)](https://stoop.build/docs/privacy.html#totals)
+
 A dark factory harness for your business — an agentic assembly line for any
 structured work, built around an assembly-line metaphor and shipped as a single
 Rust binary. The software factory is the first factory we ship, not the whole
