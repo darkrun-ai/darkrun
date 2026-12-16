@@ -124,15 +124,26 @@ jobs:
         with:
           scope: release-${{ matrix.npm }}
 
-      - name: Build
-        shell: ${{ runner.os == 'Windows' && 'bash' || 'stoop sh {0}' }}
-        # DARKRUN_SENTRY_DSN / DARKRUN_RELEASE are read via option_env! at compile
-        # time and baked into the binaries (darkrun-telemetry). The DSN is a public
-        # ingest key, not a secret — set as a repo secret only to keep it out of logs.
+      - name: Build (Unix)
+        if: runner.os != 'Windows'
+        shell: stoop sh {0}
         env:
           DARKRUN_SENTRY_DSN: ${{ secrets.DARKRUN_CLI_SENTRY_DSN }}
           DARKRUN_RELEASE: ${{ needs.version.outputs.version }}
           STOOP_FULL: "1" # Packaging consumes these binaries.
+        run: |
+          cargo build --release -p darkrun-cli --target ${{ matrix.target }}
+          if [ -n "${{ matrix.desktop_bin }}" ]; then
+            DARKRUN_SENTRY_DSN="${{ secrets.DARKRUN_DESKTOP_SENTRY_DSN }}" \
+              cargo build --release -p darkrun-desktop --target ${{ matrix.target }}
+          fi
+
+      - name: Build (Windows)
+        if: runner.os == 'Windows'
+        shell: bash
+        env:
+          DARKRUN_SENTRY_DSN: ${{ secrets.DARKRUN_CLI_SENTRY_DSN }}
+          DARKRUN_RELEASE: ${{ needs.version.outputs.version }}
         run: |
           cargo build --release -p darkrun-cli --target ${{ matrix.target }}
           if [ -n "${{ matrix.desktop_bin }}" ]; then
