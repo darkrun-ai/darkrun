@@ -104,6 +104,11 @@ jobs:
       #   RUSTSEC-2026-0097  rand unsound w/ custom logger (transitive, no fixed release)
       #   RUSTSEC-2026-0186  memmap2 unchecked ptr offset (transitive, no fixed release)
       #   RUSTSEC-2026-0190  anyhow downcast_mut unsoundness (transitive, no fixed release)
+      #   2026-12-16: heapless 0.8 SortedLinkedList advisories 0574-0582 enter via
+      #   gix -> faster-hex; faster-hex uses heapless String and Vec, not these APIs.
+      #   gix 0.91 removes this dependency but requires a separate API migration.
+      #   RUSTSEC-2026-0543: chrono is unmaintained; no maintained chrono release.
+      #   RUSTSEC-2024-0449: unsafe-libyaml is unmaintained via serde_yaml 0.9.
       # Do NOT broaden this to silence darkrun's own crates.
       - name: Audit dependencies (gating)
         run: |
@@ -124,4 +129,15 @@ jobs:
             --ignore RUSTSEC-2025-0057 \
             --ignore RUSTSEC-2026-0097 \
             --ignore RUSTSEC-2026-0186 \
-            --ignore RUSTSEC-2026-0190
+            --ignore RUSTSEC-2026-0190 \
+            --ignore RUSTSEC-2024-0449 \
+            --ignore RUSTSEC-2026-0543 \
+            --ignore RUSTSEC-2026-0574 \
+            --ignore RUSTSEC-2026-0575 \
+            --ignore RUSTSEC-2026-0576 \
+            --ignore RUSTSEC-2026-0577 \
+            --ignore RUSTSEC-2026-0578 \
+            --ignore RUSTSEC-2026-0579 \
+            --ignore RUSTSEC-2026-0580 \
+            --ignore RUSTSEC-2026-0581 \
+            --ignore RUSTSEC-2026-0582
