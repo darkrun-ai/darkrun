@@ -2618,6 +2618,7 @@ dependencies = [
  "libc",
  "option-ext",
  "redox_users",
+ "windows-sys 0.61.2",
 ]
 
 [[package]]
@@ -3792,6 +3793,7 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "1a791e6620676a875f362f3156ed213e73ca099a09bf992c18812abe65cc37b1"
 dependencies = [
  "bstr",
+ "hashbrown 0.17.1",
 ]
 
 [[package]]
@@ -7029,6 +7031,7 @@ dependencies = [
  "once_cell",
  "socket2",
  "tracing",
+ "windows-sys 0.61.2",
 ]
 
 [[package]]
