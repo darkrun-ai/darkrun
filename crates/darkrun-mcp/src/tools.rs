@@ -14,7 +14,7 @@ use std::path::PathBuf;
 use std::sync::Arc;
 
 use rmcp::handler::server::wrapper::Parameters;
-use rmcp::model::{CallToolResult, ContentBlock, ServerCapabilities, ServerInfo};
+use rmcp::model::{CallToolResult, ContentBlock, ServerCapabilities, ServerConfig};
 use rmcp::schemars::JsonSchema;
 use rmcp::{tool, tool_handler, tool_router, ErrorData, ServerHandler};
 use serde::{Deserialize, Serialize};
@@ -3578,7 +3578,7 @@ impl ServerHandler for DarkrunServer {
         &self,
         request: rmcp::model::CallToolRequestParams,
         context: rmcp::service::RequestContext<rmcp::RoleServer>,
-    ) -> std::result::Result<CallToolResult, ErrorData> {
+    ) -> std::result::Result<rmcp::model::CallToolResponse, ErrorData> {
         // Capture the dispatch inputs before `request` is consumed by the router.
         let refresh = tool_refreshes_run(&request.name);
         let slug = request
@@ -3592,7 +3592,7 @@ impl ServerHandler for DarkrunServer {
         let result = Self::tool_router().call(tcc).await;
 
         if refresh {
-            if let Ok(call) = &result {
+            if let Ok(rmcp::model::CallToolResponse::Complete(call)) = &result {
                 if !call.is_error.unwrap_or(false) {
                     let store = self.store();
                     if let Some(run) = self.resolve_run_slug(&store, slug.as_deref()) {
@@ -3660,7 +3660,7 @@ impl ServerHandler for DarkrunServer {
         &self,
         request: rmcp::model::GetPromptRequestParams,
         _context: rmcp::service::RequestContext<rmcp::RoleServer>,
-    ) -> std::result::Result<rmcp::model::GetPromptResult, ErrorData> {
+    ) -> std::result::Result<rmcp::model::GetPromptResponse, ErrorData> {
         match crate::skill_bridge::skill_prompt(&request.name) {
             Some(p) => {
                 let mut result = rmcp::model::GetPromptResult::new(vec![
@@ -3670,7 +3670,7 @@ impl ServerHandler for DarkrunServer {
                     ),
                 ]);
                 result.description = Some(p.description);
-                Ok(result)
+                Ok(result.into())
             }
             None => Err(ErrorData::invalid_params(
                 format!("unknown prompt: {}", request.name),
@@ -3679,8 +3679,8 @@ impl ServerHandler for DarkrunServer {
         }
     }
 
-    fn get_info(&self) -> ServerInfo {
-        let mut info = ServerInfo::default();
+    fn get_info(&self) -> ServerConfig {
+        let mut info = ServerConfig::default();
         let mut instructions = String::from(
             "darkrun manager. Call darkrun_run_new to begin a Run, then \
              darkrun_advance repeatedly to walk its factory stations. Each tick returns \
