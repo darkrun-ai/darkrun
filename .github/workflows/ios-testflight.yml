@@ -107,7 +107,7 @@ jobs:
       # ___chkstk_darwin (iOS 12+) → "Undefined symbols". Pin it to match
       # MinimumOSVersion so the C deps and the final link agree.
       # Packaging signs this run's output, so the build must run every time.
-      - uses: jwaldrip/stoop@a1d92c30808106ded53e4ab19465766fa5f3d659 # v0.18.0
+      - uses: jwaldrip/stoop@v0
         with:
           scope: ios-testflight-build
       - name: Build the iOS app (Dioxus)
