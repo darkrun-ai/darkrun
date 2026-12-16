@@ -4,6 +4,9 @@
 //! router and the static-site generator (which walks [`Route::ALL`] to know what
 //! to pre-render and list in the sitemap).
 
+// Dioxus 0.7's Routable derive generates an unreachable call on rustc 1.100.
+#![allow(unreachable_code)]
+
 use darkrun_ui::prelude::*;
 
 use crate::layout::Shell;
@@ -92,7 +95,7 @@ pub use pages::browse::{Browse, BrowseTarget};
 pub use pages::changelog::Changelog;
 pub use pages::concepts::{Glossary, Lifecycles, Methodology, PhaseDetail};
 pub use pages::docs::{DocPage, Docs};
-pub use pages::factories::{FactoryDetail, Factories, StationDetail};
+pub use pages::factories::{Factories, FactoryDetail, StationDetail};
 pub use pages::guides::{About, BigPicture, HowItWorks, StartHere, Workflows};
 pub use pages::landing::Landing;
 pub use pages::legal::{Privacy, Terms};
@@ -159,12 +162,31 @@ mod tests {
     fn all_paths_covers_the_static_sections() {
         let paths = Route::all_paths();
         for expected in [
-            "/", "/start-here", "/how-it-works", "/big-picture", "/workflows", "/about",
-            "/factories", "/docs", "/methodology", "/glossary", "/lifecycles", "/blog",
-            "/changelog", "/paper", "/templates", "/browse", "/review", "/preview", "/privacy",
+            "/",
+            "/start-here",
+            "/how-it-works",
+            "/big-picture",
+            "/workflows",
+            "/about",
+            "/factories",
+            "/docs",
+            "/methodology",
+            "/glossary",
+            "/lifecycles",
+            "/blog",
+            "/changelog",
+            "/paper",
+            "/templates",
+            "/browse",
+            "/review",
+            "/preview",
+            "/privacy",
             "/terms",
         ] {
-            assert!(paths.iter().any(|p| p == expected), "missing route {expected}");
+            assert!(
+                paths.iter().any(|p| p == expected),
+                "missing route {expected}"
+            );
         }
     }
 
@@ -198,7 +220,10 @@ mod tests {
     #[test]
     fn all_paths_are_unique_and_rooted() {
         let mut paths = Route::all_paths();
-        assert!(paths.iter().all(|p| p.starts_with('/')), "every path is absolute");
+        assert!(
+            paths.iter().all(|p| p.starts_with('/')),
+            "every path is absolute"
+        );
         let len = paths.len();
         paths.sort();
         paths.dedup();
