@@ -119,7 +119,7 @@ jobs:
             libayatana-appindicator3-dev librsvg2-dev libxdo-dev
 
       # Release packaging needs fresh binaries; Windows has no stoop release binary.
-      - uses: jwaldrip/stoop@fa95fd8daf56ee4ce8a46ba8b9eb71eb43e8dfa3 # v0.17.1
+      - uses: jwaldrip/stoop@a1d92c30808106ded53e4ab19465766fa5f3d659 # v0.18.0
         if: runner.os != 'Windows'
         with:
           scope: release-${{ matrix.npm }}
