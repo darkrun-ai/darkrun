@@ -1,6 +1,6 @@
 # darkrun
 
-[![Net CI time saved in this repository over the last 30 days](https://metrics.stoop.build/b/jw66bpbwfcprnudj64oqeyyrro.svg)](https://github.com/darkrun-ai/darkrun/actions/workflows/stoop-report.yml)
+[![Net CI time saved in this repository over the last 30 days](https://metrics.stoop.build/b/jw66bpbwfcprnudj64oqeyyrro.svg)](https://reports.stoop.build/darkrun-ai/darkrun)
 
 A dark factory harness for your business — an agentic assembly line for any
 structured work, built around an assembly-line metaphor and shipped as a single
