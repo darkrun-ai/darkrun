@@ -2,6 +2,23 @@
 
 All notable changes to darkrun are recorded here. Versions follow semver.
 
+## [0.15.2](https://github.com/darkrun-ai/darkrun/compare/v0.15.1...v0.15.2) (2026-12-22)
+
+
+### Bug Fixes
+
+* adapt MCP handlers to updated response types ([8e774e1](https://github.com/darkrun-ai/darkrun/commit/8e774e1a6b4f85a0a35d41fd9a8e8946d4438091))
+* apply router macro lint at module scope ([e54c4c2](https://github.com/darkrun-ai/darkrun/commit/e54c4c26f0ea3c6c8c3619f5ba68a5adacf1e6bf))
+* **ci:** use ptrace coverage engine ([6371e23](https://github.com/darkrun-ai/darkrun/commit/6371e23364e476da3cf9553f2601a4b957355f23))
+* **ci:** use static shells for release builds ([25c42a3](https://github.com/darkrun-ai/darkrun/commit/25c42a33c450fe9a02ac486d6da6937b67e31a9f))
+* complete JWT lockfile resolution ([7cc9188](https://github.com/darkrun-ai/darkrun/commit/7cc91886e5f108e94f35730848fa8b516ecd5201))
+* scope router derive lint on newer Rust ([9ac1ac4](https://github.com/darkrun-ai/darkrun/commit/9ac1ac4a8888e288d57175831580b799c92c69b1))
+* update JWT cryptography dependencies ([e26d9ac](https://github.com/darkrun-ai/darkrun/commit/e26d9ac49e63e1d89f899ac9c01f7d824f2838d1))
+* update JWT test key construction ([5f99cc6](https://github.com/darkrun-ai/darkrun/commit/5f99cc6ccd1392e393e4a2796f35d17785cba748))
+* update MCP and URL dependencies ([59c28d3](https://github.com/darkrun-ai/darkrun/commit/59c28d38a4046d457066fad727abc64af3c0c834))
+* update vulnerable Rust dependencies ([44d1ab4](https://github.com/darkrun-ai/darkrun/commit/44d1ab4711b82683fec14bac2c492271c9822583))
+* update yanked crates and document advisory exceptions ([a36aa31](https://github.com/darkrun-ai/darkrun/commit/a36aa317692f976fd2944f83e59aa402397dd436))
+
 ## [0.15.1](https://github.com/darkrun-ai/darkrun/compare/v0.15.0...v0.15.1) (2026-08-08)
 
 
