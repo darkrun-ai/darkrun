@@ -21,6 +21,7 @@ permissions:
 jobs:
   terraform:
     name: fmt + lint
+    if: ${{ !(github.event_name == 'push' && github.ref == 'refs/heads/main' && github.event.sender.type == 'User' && github.triggering_actor == github.actor) }}
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
@@ -47,6 +48,37 @@ jobs:
       # root-composed config where providers live at the root, not per module).
       # `terraform fmt` above is the hard gate; tflint findings surface in the log
       # for triage without blocking. `--init` loads the bundled ruleset.
+      - name: Lint (recursive, advisory)
+        continue-on-error: true
+        shell: stoop sh {0}
+        run: |
+          tflint --chdir infra --init || true
+          tflint --chdir infra --recursive || true
+
+  terraform-managed:
+    name: fmt + lint managed
+    if: ${{ github.event_name == 'push' && github.ref == 'refs/heads/main' && github.event.sender.type == 'User' && github.triggering_actor == github.actor }}
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@v7
+      - uses: hashicorp/setup-terraform@dfe3c3f87815947d99a8997f908cb6525fc44e9e # v4.0.1
+        with:
+          terraform_wrapper: false
+      - uses: jwaldrip/stoop@v0
+        with:
+          scope: terraform
+          shared-passes: ${{ github.event_name == 'push' && github.ref == 'refs/heads/main' && github.event.sender.type == 'User' && github.triggering_actor == github.actor && 'managed' || '' }}
+        env:
+          STOOP_SECRET_KEY: ${{ github.event_name == 'push' && github.ref == 'refs/heads/main' && github.event.sender.type == 'User' && github.triggering_actor == github.actor && secrets.STOOP_SECRET_KEY || '' }}
+      - name: Format check
+        shell: stoop sh {0}
+        run: terraform fmt -check -recursive infra
+      - uses: terraform-linters/setup-tflint@6e1e0642c0289bd619021bf6b34e3c08ed1e005a # v6.3.0
+        with:
+          tflint_version: latest
       - name: Lint (recursive, advisory)
         continue-on-error: true
         shell: stoop sh {0}
